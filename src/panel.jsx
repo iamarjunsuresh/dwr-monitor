@@ -44,7 +44,7 @@ function App() {
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search calls…"
-              className="w-full px-2 py-0.5 text-xs rounded border border-border bg-background text-foreground placeholder:text-muted-foreground outline-none focus:border-accent-foreground"
+              className="w-full px-2 py-0.5 text-xs rounded border border-border bg-background text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-foreground"
             />
           </div>
           <CallList calls={calls} selected={selected} onSelect={setSelected} query={query} />

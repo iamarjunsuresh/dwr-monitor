@@ -158,7 +158,7 @@ function ResponseResult({ value }) {
         value={input}
         onChange={(e) => setInput(e.target.value)}
         placeholder="Search…"
-        className="w-full mb-2 px-2 py-1 text-xs rounded border border-border bg-muted text-foreground placeholder:text-muted-foreground outline-none focus:border-accent-foreground"
+        className="w-full mb-2 px-2 py-1 text-xs rounded border border-border bg-muted text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-foreground"
       />
       {query && (
         <p className="text-xs text-muted-foreground mb-2">
