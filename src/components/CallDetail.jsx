@@ -96,7 +96,7 @@ export default function CallDetail({ call }) {
                 data={req?.params ?? []}
                 style={jsonViewStyle}
                 shouldExpandNode={(level) => level <= 2}
-                clickToExpandNode
+                clickToExpandNode={true}
               />
             </Field>
             {false && (
@@ -179,7 +179,7 @@ function ResponseResult({ value }) {
             data={filtered}
             style={jsonViewStyle}
             shouldExpandNode={shouldExpand}
-            clickToExpandNode
+            clickToExpandNode={true}
           />
         ) : (
           <span className="text-muted-foreground">null</span>
