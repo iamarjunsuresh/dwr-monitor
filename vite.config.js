@@ -12,7 +12,7 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
   build: {
     rollupOptions: {
-      input: { panel: path.resolve(__dirname, 'dwrpanel.html') },
+      input: { panel: path.resolve(__dirname, 'dwrpanel.html'),test: path.resolve(__dirname, 'test.html') },
     },
   },
 });

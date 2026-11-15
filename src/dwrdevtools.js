@@ -1,7 +1,7 @@
 let panelWindow = null;
 const pending = [];
 
-chrome.devtools.panels.create("DWR", "", "dwrpanel.html", (panel) => {
+chrome.devtools.panels.create("DWR Monitor🔎", "", "dwrpanel.html", (panel) => {
   panel.onShown.addListener((win) => {
     panelWindow = win;
     // flush calls that arrived before the panel was first opened

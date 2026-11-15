@@ -1,0 +1,193 @@
+<!doctype html>
+<html class="h-full">
+  <head>
+    <meta charset="utf-8" />
+  </head>
+  <body class="dark h-full overflow-hidden">
+    <div id="root" class="dark h-full"></div>
+    <script type="module" src="./src/panel.jsx"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const dwrSamples = [
+        // =========================================================================
+        // SAMPLE 1: Your Original Complex Batch (Primitives, Nested Objects, Arrays)
+        // =========================================================================
+        {
+          type: "dwr-call",
+          url: "/dwr/call/plaincall/UserService.updateUserProfile.dwr",
+          requestBody: `callCount=2
+  page=/profile/edit.jsp
+  httpSessionId=9A8B7C6D5E4F3G2H1I
+  scriptSessionId=1234567890ABCDEF1234567890ABCDEF/XYZ123
+  c0-scriptName=UserService
+  c0-methodName=updateUserProfile
+  c0-id=0
+  c0-param0=string:john_doe
+  c0-param1=number:42
+  c0-param2=boolean:true
+  c0-param3=null:null
+  c0-param4=Array:[reference:c0-e1,reference:c0-e2]
+  c0-e1=string:ADMIN
+  c0-e2=string:EDITOR
+  c0-param5=Object_Object:{city:reference:c0-e3,zip:reference:c0-e4,tags:reference:c0-e5}
+  c0-e3=string:Bengaluru
+  c0-e4=number:560001
+  c0-e5=Array:[reference:c0-e6,reference:c0-e7]
+  c0-e6=string:tech
+  c0-e7=string:java
+  c1-scriptName=AuditService
+  c1-methodName=logAction
+  c1-id=1
+  c1-param0=string:PROFILE_UPDATED
+  batchId=1`,
+          body: `//#DWR-INSERT
+  //#DWR-REPLY
+  var s0={};
+  var s1=[];
+  var s2={};
+  
+  s0.status="SUCCESS";
+  s0.updatedAt=new Date(1794744780000);
+  s0.roles=s1;
+  s0.address=s2;
+  
+  s1[0]="ADMIN";
+  s1[1]="EDITOR";
+  
+  s2.city="Bengaluru";
+  s2.zip=560001;
+  
+  dwr.engine._remoteHandleCallback('1','0',s0);
+  dwr.engine._remoteHandleCallback('1','1',true);`,
+        },
+
+        // =========================================================================
+        // SAMPLE 2: URL Encoding, Special Characters, Dates & Floats
+        // Tests: URI decoding (%20, %0A, %3A), negative numbers, decimals, Date()
+        // =========================================================================
+        {
+          type: "dwr-call",
+          url: "/dwr/call/plaincall/ReportService.generateReport.dwr",
+          requestBody: `callCount=1
+  page=/reports/export.jsp
+  httpSessionId=112233445566778899
+  scriptSessionId=AABBCCDDEEFF00112233445566778899/ABC987
+  c0-scriptName=ReportService
+  c0-methodName=generateReport
+  c0-id=0
+  c0-param0=string:Q4%20Financial%20Summary%3A%20Line%201%0ALine%202%20%26%20More!
+  c0-param1=Date:1794744780000
+  c0-param2=number:-1250.75
+  c0-param3=Object_Object:{includeHeader:reference:c0-e1,delimiter:reference:c0-e2}
+  c0-e1=boolean:false
+  c0-e2=string:%2C
+  batchId=2`,
+          body: `//#DWR-INSERT
+  //#DWR-REPLY
+  var s0={};
+  s0.reportId="RPT-9981";
+  s0.netBalance=-1250.75;
+  s0.notes="Line 1\\nLine 2 & \\"Quoted\\" Text";
+  s0.generatedOn=new Date(1794744890000);
+  dwr.engine._remoteHandleCallback('2','0',s0);`,
+        },
+
+        // =========================================================================
+        // SAMPLE 3: Deeply Nested Arrays & Custom Java Class Types (Object_...)
+        // Tests: Array of Objects, Empty Arrays/Objects, Typed Objects (Object_OrderItem)
+        // =========================================================================
+        {
+          type: "dwr-call",
+          url: "/dwr/call/plaincall/OrderService.submitCart.dwr",
+          requestBody: `callCount=1
+  page=/checkout/cart.jsp
+  httpSessionId=FFEEDDCCBBAA998877
+  scriptSessionId=99887766554433221100FFEEDDCCBBAA/CART01
+  c0-scriptName=OrderService
+  c0-methodName=submitCart
+  c0-id=0
+  c0-param0=Array:[reference:c0-e1,reference:c0-e2]
+  c0-e1=Object_OrderItem:{sku:reference:c0-e3,qty:reference:c0-e4,meta:reference:c0-e5}
+  c0-e3=string:LAPTOP-PRO-16
+  c0-e4=number:1
+  c0-e5=Object_Object:{}
+  c0-e2=Object_OrderItem:{sku:reference:c0-e6,qty:reference:c0-e7,meta:reference:c0-e8}
+  c0-e6=string:USB-C-HUB
+  c0-e7=number:3
+  c0-e8=Array:[]
+  batchId=3`,
+          body: `//#DWR-INSERT
+  //#DWR-REPLY
+  var s0={};
+  var s1=[];
+  var s2={};
+  var s3={};
+  
+  s0.orderId=88412;
+  s0.items=s1;
+  s0.discounts=[];
+  
+  s1[0]=s2;
+  s1[1]=s3;
+  
+  s2.sku="LAPTOP-PRO-16";
+  s2.inStock=true;
+  
+  s3.sku="USB-C-HUB";
+  s3.inStock=false;
+  
+  dwr.engine._remoteHandleCallback('3','0',s0);`,
+        },
+
+        // =========================================================================
+        // SAMPLE 4: Circular References & Exception Handling
+        // Tests: Self-referencing variables (s0.parent = s0) & _remoteHandleException
+        // =========================================================================
+        {
+          type: "dwr-call",
+          url: "/dwr/call/plaincall/OrgService.getNodeAndValidate.dwr",
+          requestBody: `callCount=2
+  page=/admin/org-chart.jsp
+  httpSessionId=5566778899AABBCCDD
+  scriptSessionId=11223344556677889900AABBCCDDEEFF/ORG55
+  c0-scriptName=OrgService
+  c0-methodName=getDepartmentTree
+  c0-id=0
+  c0-param0=number:101
+  c1-scriptName=OrgService
+  c1-methodName=deleteRestrictedNode
+  c1-id=1
+  c1-param0=number:999
+  batchId=4`,
+          body: `//#DWR-INSERT
+  //#DWR-REPLY
+  var s0={};
+  var s1={};
+  s0.id=101;
+  s0.name="Engineering";
+  s0.child=s1;
+  
+  s1.id=102;
+  s1.name="Platform Team";
+  s1.parent=s0; // Circular reference!
+  
+  dwr.engine._remoteHandleCallback('4','0',s0);
+  
+  var s2={};
+  s2.javaClassName="com.example.security.AccessDeniedException";
+  s2.message="User lacks ROLE_SUPER_ADMIN to delete node 999";
+  dwr.engine._remoteHandleException('4','1',s2);`,
+        },
+      ];
+
+      // Dispatch all samples sequentially with a slight delay so listeners can process each cleanly
+      dwrSamples.forEach((sample, index) => {
+        setTimeout(() => {
+          window.postMessage(sample, "*");
+        }, index * 1000);
+      });
+    });
+  </script>
+
+  </body>
+</html>
