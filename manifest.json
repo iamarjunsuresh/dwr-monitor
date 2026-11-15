@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "DWR Inspector",
+  "name": "DWR Monitor",
   "version": "0.1.0",
   "devtools_page": "dwrdevtools.html",
   "web_accessible_resources": [

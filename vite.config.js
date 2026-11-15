@@ -7,12 +7,18 @@ import manifest from './manifest.json' with { type: 'json' };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
-  plugins: [react(), crx({ manifest })],
-  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
-  build: {
-    rollupOptions: {
-      input: { panel: path.resolve(__dirname, 'dwrpanel.html'),test: path.resolve(__dirname, 'test.html') },
+export default defineConfig(({ mode }) => {
+  const input = { panel: path.resolve(__dirname, 'dwrpanel.html') };
+
+  if (mode !== 'production') {
+    input.test = path.resolve(__dirname, 'test.html');
+  }
+
+  return {
+    plugins: [react(), crx({ manifest })],
+    resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+    build: {
+      rollupOptions: { input },
     },
-  },
+  };
 });
