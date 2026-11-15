@@ -88,7 +88,7 @@ export default function CallDetail({ call }) {
         </TabsContent>
         <TabsContent value="request" className="h-full overflow-auto" >
           <Section title="Request">
-            <Field label="URL"><span className="">{call.raw.url}</span></Field>
+            <Field label="URL" className><span className="wrap-anywhere">{call.raw.url}</span></Field>
             <Field label="Script">{req?.scriptName}</Field>
             <Field label="Method">{req?.methodName}</Field>
             <Field label="Params">
