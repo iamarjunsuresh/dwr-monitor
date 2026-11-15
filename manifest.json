@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "DWR Inspector",
+  "version": "0.1.0",
+  "devtools_page": "dwrdevtools.html",
+  "web_accessible_resources": [
+    { "resources": ["dwrpanel.html"], "matches": ["<all_urls>"] }
+  ]
+}
+

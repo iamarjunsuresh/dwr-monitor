@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 217.2 32.6% 17.5%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* react-json-view-lite themed to match our dark palette */
+.json-container    { background: transparent; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
+.json-child        { margin: 0; padding: 0 10px; }
+.json-fields       { margin: 0; padding: 0; }
+.json-label        { font-weight: 600; margin-right: 4px; color: hsl(var(--foreground)); }
+.json-clickable    { cursor: pointer; }
+.json-punctuation  { color: hsl(var(--muted-foreground)); font-weight: bold; margin-right: 4px; }
+.json-null         { color: hsl(var(--muted-foreground)); }
+.json-string       { color: #7ec8a0; }
+.json-number       { color: #79b8ff; }
+.json-boolean      { color: #f97583; }
+.json-other        { color: hsl(var(--foreground)); }
+.json-icon         { font-size: 1.1em; margin-right: 4px; user-select: none; color: hsl(var(--muted-foreground)); }
+.json-icon:hover   { color: hsl(var(--foreground)); }
+.json-icon.expand-icon::after   { content: '▸'; }
+.json-icon.collapse-icon::after { content: '▾'; }
+.json-collapsed    { color: hsl(var(--muted-foreground)); font-size: 0.85em; margin-right: 4px; }
+.json-collapsed::after { content: '…'; }
+
+::highlight(json-search) {
+  background-color: hsl(45 100% 50% / 0.4);
+  color: hsl(var(--foreground));
+}

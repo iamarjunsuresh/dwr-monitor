@@ -1,0 +1,38 @@
+{
+  "name": "dwr-inspector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@radix-ui/react-collapsible": "^1.2.1",
+    "@radix-ui/react-scroll-area": "^1",
+    "@radix-ui/react-separator": "^1",
+    "@tanstack/react-virtual": "^3.14.26",
+    "class-variance-authority": "^0.7",
+    "clsx": "^2",
+    "lucide-react": "^1.72.0",
+    "meriyah": "^7.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-json-view-lite": "^2.5.0",
+    "react-resizable-panels": "^2.1.9",
+    "tailwind-merge": "^2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "tailwindcss": "^3",
+    "vite": "^8.3.8"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  },
+  "imports": {
+    "@/*": "./src/*"
+  }
+}
