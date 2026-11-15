@@ -61,12 +61,12 @@ export default function CallDetail({ call }) {
   const res = call.res.results[0];
   return (
     <div className="h-full flex flex-col">
-      <Tabs defaultValue="response" className="mx-2 pt-2">
-        <TabsList>
+      <Tabs defaultValue="response" className="mx-2 pt-2 h-full">
+        <TabsList >
           <TabsTrigger value="response">Response</TabsTrigger>
           <TabsTrigger value="request">Request</TabsTrigger>
         </TabsList>
-        <TabsContent value="response">
+        <TabsContent value="response" className="h-full overflow-auto" >
           <Section title="Response">
             {res?.error ? (
               <Field label="Error">
@@ -86,9 +86,9 @@ export default function CallDetail({ call }) {
             )}
           </Section>
         </TabsContent>
-        <TabsContent value="request">
+        <TabsContent value="request" className="h-full overflow-auto" >
           <Section title="Request">
-            <Field label="URL">{call.raw.url}</Field>
+            <Field label="URL"><span className="">{call.raw.url}</span></Field>
             <Field label="Script">{req?.scriptName}</Field>
             <Field label="Method">{req?.methodName}</Field>
             <Field label="Params">
@@ -191,7 +191,7 @@ function ResponseResult({ value }) {
 
 function Section({ title, children }) {
   return (
-    <ScrollArea className="flex-1 p-1 h-3/4">
+    <ScrollArea className="flex-1 p-1 ">
       <p className="font-semibold text-xs uppercase text-muted-foreground mb-2">
         {title}
       </p>
