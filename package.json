@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "watch": "vite build --watch --mode development",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest"
   },
   "dependencies": {
     "@crxjs/vite-plugin": "^3.0.0",
@@ -30,7 +31,8 @@
     "@vitejs/plugin-react": "^6.3.0",
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   },
   "allowScripts": {
     "esbuild@0.21.5": true
