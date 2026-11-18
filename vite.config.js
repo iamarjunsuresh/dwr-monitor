@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), crx({ manifest })],
     resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
     build: {
+      minify: false,
       rollupOptions: {
         input,
         external: (id) => id.endsWith('.test.js'),
