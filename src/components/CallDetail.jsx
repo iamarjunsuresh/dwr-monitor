@@ -83,7 +83,7 @@ export default function CallDetail({ call }) {
                 highlightUpdates={false}
               />
             </Field>
-            {false && (
+            {(
               <CollapsibleField label="Raw body">
                 <pre className="whitespace-pre-wrap text-xs">
                   {call.raw.requestBody}
