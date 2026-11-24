@@ -8,7 +8,7 @@
     <script type="module" src="./src/panel.jsx"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
-      const files = ["01","02","03","04","05"];
+      const files = ["01","02","03","04"];
       const samples = await Promise.all(
         files.map(n => fetch(`./samples/${n}.json`).then(r => r.json()))
       );
