@@ -1,9 +1,11 @@
 /** @import { CallEntry } from '@/lib/types.js' */
 import { useState, useMemo, useEffect, useRef } from "react";
-import { JsonView, collapseAllNested } from "react-json-view-lite";
-import "react-json-view-lite/dist/index.css";
+
+import { darkTheme } from "@uiw/react-json-view/dark";
+import { githubDarkTheme } from "@uiw/react-json-view/githubDark";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import JsonView from "@uiw/react-json-view";
 import {
   Collapsible,
   CollapsibleContent,
@@ -12,27 +14,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const HIGHLIGHT_KEY = "json-search";
-
-const jsonViewStyle = {
-  container: "json-container",
-  basicChildStyle: "json-child",
-  childFieldsContainer: "json-fields",
-  label: "json-label",
-  clickableLabel: "json-label json-clickable",
-  nullValue: "json-null",
-  undefinedValue: "json-null",
-  stringValue: "json-string",
-  booleanValue: "json-boolean",
-  numberValue: "json-number",
-  otherValue: "json-other",
-  punctuation: "json-punctuation",
-  collapseIcon: "json-icon collapse-icon json-clickable",
-  expandIcon: "json-icon expand-icon json-clickable",
-  collapsedContent: "json-collapsed json-clickable",
-  noQuotesForStringValues: false,
-  quotesForFieldNames: false,
-  ariaLables: { collapseJson: "collapse", expandJson: "expand" },
-};
 
 function applyHighlight(container, query) {
   CSS.highlights.delete(HIGHLIGHT_KEY);
@@ -62,11 +43,11 @@ export default function CallDetail({ call }) {
   return (
     <div className="h-full flex flex-col">
       <Tabs defaultValue="response" className="mx-2 pt-2 h-full">
-        <TabsList >
+        <TabsList>
           <TabsTrigger value="response">Response</TabsTrigger>
           <TabsTrigger value="request">Request</TabsTrigger>
         </TabsList>
-        <TabsContent value="response" className="h-full overflow-auto" >
+        <TabsContent value="response" className="h-full overflow-auto">
           <Section title="Response">
             {res?.error ? (
               <Field label="Error">
@@ -77,7 +58,7 @@ export default function CallDetail({ call }) {
             ) : (
               <ResponseResult value={res?.value} />
             )}
-            {false && (
+            { (
               <CollapsibleField label="Raw body">
                 <pre className="whitespace-pre-wrap text-xs">
                   {call.raw.body}
@@ -86,17 +67,20 @@ export default function CallDetail({ call }) {
             )}
           </Section>
         </TabsContent>
-        <TabsContent value="request" className="h-full overflow-auto" >
+        <TabsContent value="request" className="h-full overflow-auto">
           <Section title="Request">
-            <Field label="URL" className><span className="wrap-anywhere">{call.raw.url}</span></Field>
+            <Field label="URL" className>
+              <span className="wrap-anywhere">{call.raw.url}</span>
+            </Field>
             <Field label="Script">{req?.scriptName}</Field>
             <Field label="Method">{req?.methodName}</Field>
             <Field label="Params">
               <JsonView
-                data={req?.params ?? []}
-                style={jsonViewStyle}
-                shouldExpandNode={(level) => level <= 2}
-                clickToExpandNode={true}
+                value={req?.params ?? []}
+                style={githubDarkTheme}
+                collapsed={2}
+                displayDataTypes={false}
+                highlightUpdates={false}
               />
             </Field>
             {false && (
@@ -138,9 +122,6 @@ function ResponseResult({ value }) {
     return value;
   }, [value, query]);
 
-  // expand all when searching so matches are visible, collapse when cleared
-  const shouldExpand = query ? () => true : (level) => level <= 1;
-
   useEffect(() => {
     applyHighlight(containerRef.current, query);
     return () => CSS.highlights.delete(HIGHLIGHT_KEY);
@@ -176,16 +157,17 @@ function ResponseResult({ value }) {
       <div ref={containerRef}>
         {filtered != null ? (
           <JsonView
-            data={filtered}
-            style={jsonViewStyle}
-            shouldExpandNode={shouldExpand}
-            clickToExpandNode={true}
+            value={filtered}
+            style={githubDarkTheme}
+            highlightUpdates={false}
+            displayDataTypes={false}
+            collapsed={2}
           />
         ) : (
           <span className="text-muted-foreground">null</span>
         )}
       </div>
-    </div>
+    </div> 
   );
 }
 
