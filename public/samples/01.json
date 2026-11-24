@@ -1,0 +1,6 @@
+{
+  "type": "dwr-call",
+  "url": "/dwr/call/plaincall/UserService.updateUserProfile.dwr",
+  "requestBody": "callCount=2\npage=/profile/edit.jsp\nhttpSessionId=9A8B7C6D5E4F3G2H1I\nscriptSessionId=1234567890ABCDEF1234567890ABCDEF/XYZ123\nc0-scriptName=UserService\nc0-methodName=updateUserProfile\nc0-id=0\nc0-param0=string:john_doe\nc0-param1=number:42\nc0-param2=boolean:true\nc0-param3=null:null\nc0-param4=Array:[reference:c0-e1,reference:c0-e2]\nc0-e1=string:ADMIN\nc0-e2=string:EDITOR\nc0-param5=Object_Object:{city:reference:c0-e3,zip:reference:c0-e4,tags:reference:c0-e5}\nc0-e3=string:Bengaluru\nc0-e4=number:560001\nc0-e5=Array:[reference:c0-e6,reference:c0-e7]\nc0-e6=string:tech\nc0-e7=string:java\nc1-scriptName=AuditService\nc1-methodName=logAction\nc1-id=1\nc1-param0=string:PROFILE_UPDATED\nbatchId=1",
+  "body": "//#DWR-INSERT\n//#DWR-REPLY\nvar s0={};\nvar s1=[];\nvar s2={};\n\ns0.status=\"SUCCESS\";\ns0.updatedAt=new Date(1794744780000);\ns0.roles=s1;\ns0.address=s2;\n\ns1[0]=\"ADMIN\";\ns1[1]=\"EDITOR\";\n\ns2.city=\"Bengaluru\";\ns2.zip=560001;\n\ndwr.engine._remoteHandleCallback('1','0',s0);\ndwr.engine._remoteHandleCallback('1','1',true);"
+}

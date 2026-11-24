@@ -1,0 +1,6 @@
+{
+  "type": "dwr-call",
+  "url": "/dwr/call/plaincall/OrgService.getNodeAndValidate.dwr",
+  "requestBody": "callCount=2\npage=/admin/org-chart.jsp\nhttpSessionId=5566778899AABBCCDD\nscriptSessionId=11223344556677889900AABBCCDDEEFF/ORG55\nc0-scriptName=OrgService\nc0-methodName=getDepartmentTree\nc0-id=0\nc0-param0=number:101\nc1-scriptName=OrgService\nc1-methodName=deleteRestrictedNode\nc1-id=1\nc1-param0=number:999\nbatchId=4",
+  "body": "//#DWR-INSERT\n//#DWR-REPLY\nvar s0={};\nvar s1={};\ns0.id=101;\ns0.name=\"Engineering\";\ns0.child=s1;\n\ns1.id=102;\ns1.name=\"Platform Team\";\ns1.parent=s0;\n\ndwr.engine._remoteHandleCallback('4','0',s0);\n\nvar s2={};\ns2.javaClassName=\"com.example.security.AccessDeniedException\";\ns2.message=\"User lacks ROLE_SUPER_ADMIN to delete node 999\";\ndwr.engine._remoteHandleException('4','1',s2);"
+}

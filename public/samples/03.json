@@ -1,0 +1,6 @@
+{
+  "type": "dwr-call",
+  "url": "/dwr/call/plaincall/OrderService.submitCart.dwr",
+  "requestBody": "callCount=1\npage=/checkout/cart.jsp\nhttpSessionId=FFEEDDCCBBAA998877\nscriptSessionId=99887766554433221100FFEEDDCCBBAA/CART01\nc0-scriptName=OrderService\nc0-methodName=submitCart\nc0-id=0\nc0-param0=Array:[reference:c0-e1,reference:c0-e2]\nc0-e1=Object_OrderItem:{sku:reference:c0-e3,qty:reference:c0-e4,meta:reference:c0-e5}\nc0-e3=string:LAPTOP-PRO-16\nc0-e4=number:1\nc0-e5=Object_Object:{}\nc0-e2=Object_OrderItem:{sku:reference:c0-e6,qty:reference:c0-e7,meta:reference:c0-e8}\nc0-e6=string:USB-C-HUB\nc0-e7=number:3\nc0-e8=Array:[]\nbatchId=3",
+  "body": "//#DWR-INSERT\n//#DWR-REPLY\nvar s0={};\nvar s1=[];\nvar s2={};\nvar s3={};\n\ns0.orderId=88412;\ns0.items=s1;\ns0.discounts=[];\n\ns1[0]=s2;\ns1[1]=s3;\n\ns2.sku=\"LAPTOP-PRO-16\";\ns2.inStock=true;\n\ns3.sku=\"USB-C-HUB\";\ns3.inStock=false;\n\ndwr.engine._remoteHandleCallback('3','0',s0);"
+}

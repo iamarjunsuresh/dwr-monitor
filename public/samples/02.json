@@ -1,0 +1,6 @@
+{
+  "type": "dwr-call",
+  "url": "/dwr/call/plaincall/ReportService.generateReport.dwr",
+  "requestBody": "callCount=1\npage=/reports/export.jsp\nhttpSessionId=112233445566778899\nscriptSessionId=AABBCCDDEEFF00112233445566778899/ABC987\nc0-scriptName=ReportService\nc0-methodName=generateReport\nc0-id=0\nc0-param0=string:Q4%20Financial%20Summary%3A%20Line%201%0ALine%202%20%26%20More!\nc0-param1=Date:1794744780000\nc0-param2=number:-1250.75\nc0-param3=Object_Object:{includeHeader:reference:c0-e1,delimiter:reference:c0-e2}\nc0-e1=boolean:false\nc0-e2=string:%2C\nbatchId=2",
+  "body": "//#DWR-INSERT\n//#DWR-REPLY\nvar s0={};\ns0.reportId=\"RPT-9981\";\ns0.netBalance=-1250.75;\ns0.notes=\"Line 1\\nLine 2 & \\\"Quoted\\\" Text\";\ns0.generatedOn=new Date(1794744890000);\ndwr.engine._remoteHandleCallback('2','0',s0);"
+}
